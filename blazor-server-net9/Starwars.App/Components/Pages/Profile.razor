@@ -1,0 +1,42 @@
+﻿@page "/perfil"
+@page "/profile"
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
+@attribute [Authorize]
+
+<PageTitle>Profile</PageTitle>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="row">
+            <h2>Profile</h2>
+            <div class="col-md-4">
+                Username: <strong>@Username</strong>
+                <br />
+                IsAuthenticated: <strong>@IsAuthenticated</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@code {
+
+    [CascadingParameter]
+    public Task<AuthenticationState> AuthenticationStateTask { get; set; }
+
+    private string Username = "";
+    private bool IsAuthenticated = false;
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        var state = await AuthenticationStateTask;
+
+        Username = state.User.Identity.Name ?? string.Empty;
+        IsAuthenticated = state.User.Identity.IsAuthenticated;
+
+        await base.OnInitializedAsync();
+    }
+}
